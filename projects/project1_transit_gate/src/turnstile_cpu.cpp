@@ -11,36 +11,31 @@
 // CLUE: Need help? Review Lesson 19 (Assembly Fundamentals: Registers & Instructions)
 //       and Lesson 14 (Separating Declarations and Definitions).
 void TurnstileCPU::MOV_AX(int balance) {
-    // Write your code here:
-    
+    AX = balance;
 }
 
 // TODO 2: Load base fare into register BX.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Registers & Instructions).
 void TurnstileCPU::MOV_BX(int baseFare) {
-    // Write your code here:
-
+    BX = baseFare;
 }
 
 // TODO 3: Load ticket tier divisor factor into register CX (e.g., 1 for Standard, 2 for Student).
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Registers & Instructions).
 void TurnstileCPU::MOV_CX(int divisor) {
-    // Write your code here:
-
+    CX = divisor;
 }
 
 // TODO 4: Add value to register AX (Accumulator).
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Arithmetic Instructions).
 void TurnstileCPU::ADD_AX(int val) {
-    // Write your code here:
-
+    AX += val;
 }
 
 // TODO 5: Deduct value from register AX.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Arithmetic Instructions).
 void TurnstileCPU::SUB_AX(int val) {
-    // Write your code here:
-
+    AX -= val;
 }
 
 // TODO 6: Calculate final fare into register DX.
@@ -48,16 +43,17 @@ void TurnstileCPU::SUB_AX(int val) {
 // Guard: If CX <= 0, set CX = 1 to prevent division by zero!
 // CLUE: Review Lesson 04 (Compiler Optimization) & Lesson 19.
 void TurnstileCPU::COMPUTE_FARE() {
-    // Write your code here:
-
+    if (CX <= 0) {
+        CX = 1;
+    }
+    DX = BX / CX;
 }
 
 // TODO 7: Deduct calculated fare (DX) from passenger balance (AX).
 // Formula: AX = AX - DX.
 // CLUE: Review Lesson 19.
 void TurnstileCPU::SUB_BALANCE() {
-    // Write your code here:
-
+    AX = AX - DX;
 }
 
 // TODO 8: Compare card balance (AX) with final fare (DX).
@@ -65,8 +61,8 @@ void TurnstileCPU::SUB_BALANCE() {
 // Set SignFlag = true if AX < DX (insufficient balance!), otherwise false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Comparison & Status Flags).
 void TurnstileCPU::CMP_BALANCE_FARE() {
-    // Write your code here:
-
+    ZeroFlag = (AX == DX);
+    SignFlag = (AX < DX);
 }
 
 // TODO 9: Compare register AX with register BX.
@@ -74,8 +70,8 @@ void TurnstileCPU::CMP_BALANCE_FARE() {
 // Set SignFlag = true if AX < BX, otherwise false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Comparison & Status Flags).
 void TurnstileCPU::CMP_AX_BX() {
-    // Write your code here:
-
+    ZeroFlag = (AX == BX);
+    SignFlag = (AX < BX);
 }
 
 // TODO 10: Jump if Greater or Equal (JGE) - Open Gate.
@@ -86,7 +82,11 @@ void TurnstileCPU::CMP_AX_BX() {
 // Otherwise return false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Conditional Branching).
 bool TurnstileCPU::JGE_OPEN() {
-    // Write your code here:
+    if (!SignFlag) {
+        CX = 1;
+        GateReg = 1;
+        return true;
+    }
     return false;
 }
 
@@ -98,6 +98,10 @@ bool TurnstileCPU::JGE_OPEN() {
 // Otherwise return false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Conditional Branching).
 bool TurnstileCPU::JL_DENY() {
-    // Write your code here:
+    if (SignFlag) {
+        CX = 0;
+        GateReg = 0;
+        return true;
+    }
     return false;
 }
