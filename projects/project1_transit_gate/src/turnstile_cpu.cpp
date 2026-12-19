@@ -43,6 +43,7 @@ void TurnstileCPU::SUB_AX(int val) {
 // Guard: If CX <= 0, set CX = 1 to prevent division by zero!
 // CLUE: Review Lesson 04 (Compiler Optimization) & Lesson 19.
 void TurnstileCPU::COMPUTE_FARE() {
+    // Guard against division by zero / invalid discount divisor before computing fare.
     if (CX <= 0) {
         CX = 1;
     }
@@ -53,6 +54,7 @@ void TurnstileCPU::COMPUTE_FARE() {
 // Formula: AX = AX - DX.
 // CLUE: Review Lesson 19.
 void TurnstileCPU::SUB_BALANCE() {
+    // Deduct final fare (DX) from card balance (AX) after gate approval.
     AX = AX - DX;
 }
 
