@@ -61,6 +61,10 @@ void TurnstileCPU::SUB_BALANCE() {
 // Set SignFlag = true if AX < DX (insufficient balance!), otherwise false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Comparison & Status Flags).
 void TurnstileCPU::CMP_BALANCE_FARE() {
+    // Boundary trace (balance AX vs fare DX):
+    // - Equal (AX == DX): ZeroFlag = true, SignFlag = false (exact fare, gate can open)
+    // - Greater/sufficient (AX > DX): ZeroFlag = false, SignFlag = false
+    // - Less/insufficient (AX < DX): ZeroFlag = false, SignFlag = true (avoids stale flags)
     ZeroFlag = (AX == DX);
     SignFlag = (AX < DX);
 }
@@ -70,6 +74,10 @@ void TurnstileCPU::CMP_BALANCE_FARE() {
 // Set SignFlag = true if AX < BX, otherwise false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Comparison & Status Flags).
 void TurnstileCPU::CMP_AX_BX() {
+    // Boundary trace (AX vs BX):
+    // - Equal (AX == BX): ZeroFlag = true, SignFlag = false
+    // - Greater (AX > BX): ZeroFlag = false, SignFlag = false
+    // - Less (AX < BX): ZeroFlag = false, SignFlag = true
     ZeroFlag = (AX == BX);
     SignFlag = (AX < BX);
 }
