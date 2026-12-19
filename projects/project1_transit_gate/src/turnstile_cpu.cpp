@@ -90,6 +90,7 @@ void TurnstileCPU::CMP_AX_BX() {
 // Otherwise return false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Conditional Branching).
 bool TurnstileCPU::JGE_OPEN() {
+    // Reads SignFlag set by CMP (not raw AX/DX): !SignFlag means balance >= fare.
     if (!SignFlag) {
         CX = 1;
         GateReg = 1;
@@ -106,6 +107,7 @@ bool TurnstileCPU::JGE_OPEN() {
 // Otherwise return false.
 // CLUE: Review Lesson 19 (Assembly Fundamentals: Conditional Branching).
 bool TurnstileCPU::JL_DENY() {
+    // Reads SignFlag set by CMP: SignFlag == true means insufficient balance -> lock gate.
     if (SignFlag) {
         CX = 0;
         GateReg = 0;
